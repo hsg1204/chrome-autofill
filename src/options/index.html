@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>表单自动填充助手设置</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, sans-serif;
+        color: #111827;
+        background: #f3f4f6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #f3f4f6;
+      }
+
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 24px 24px 120px;
+        display: grid;
+        gap: 24px;
+      }
+
+      section {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .hint {
+        color: #4b5563;
+        font-size: 13px;
+      }
+
+      .actions,
+      .inline-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        padding: 9px 11px;
+        background: #fff;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      button.primary {
+        background: #111827;
+        color: #fff;
+        border-color: #111827;
+      }
+
+      button.secondary {
+        background: #f9fafb;
+      }
+
+      .two-column {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      .sidebar {
+        display: grid;
+        gap: 12px;
+        align-content: start;
+      }
+
+      .list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .list button {
+        text-align: left;
+        width: 100%;
+      }
+
+      .list button.active {
+        border-color: #111827;
+        background: #e5e7eb;
+      }
+
+      .editor {
+        display: grid;
+        gap: 16px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 14px;
+      }
+
+      textarea {
+        min-height: 108px;
+        resize: vertical;
+      }
+
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      .table-stack {
+        display: grid;
+        gap: 10px;
+      }
+
+      .row-card {
+        display: grid;
+        gap: 10px;
+        padding: 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        background: #fafafa;
+      }
+
+      .row-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) 140px auto;
+        gap: 10px;
+        align-items: end;
+      }
+
+      .row-grid.custom {
+        grid-template-columns: minmax(0, 1.1fr) 140px minmax(0, 1.4fr) auto;
+      }
+
+      .row-grid.scan {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr) 120px minmax(0, 1fr);
+      }
+
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .checkbox-row input {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+      }
+
+      .status {
+        font-size: 14px;
+        color: #374151;
+      }
+
+      .usage {
+        margin-top: 8px;
+        padding-left: 18px;
+        color: #4b5563;
+        font-size: 13px;
+        display: grid;
+        gap: 6px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        width: fit-content;
+      }
+
+      .badge.warn {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .badge.ok {
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .row-card.scan-missing {
+        border-color: #f59e0b;
+        background: #fff7ed;
+      }
+
+      details summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      .floating-save {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+        backdrop-filter: blur(8px);
+      }
+
+      .floating-save .hint {
+        max-width: 220px;
+      }
+
+      @media (max-width: 900px) {
+        .two-column,
+        .grid,
+        .row-grid,
+        .row-grid.custom,
+        .row-grid.scan {
+          grid-template-columns: 1fr;
+        }
+
+        .floating-save {
+          right: 16px;
+          bottom: 16px;
+          left: 16px;
+          justify-content: space-between;
+        }
+
+        .floating-save .hint {
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <div class="section-header">
+          <div class="stack">
+            <h1>表单自动填充助手</h1>
+            <p class="hint">使用可视化方式管理资料和站点规则。JSON 仅作为高级导入/导出入口。</p>
+            <ol class="usage">
+              <li>先在“资料”中填写常用信息，例如姓名、邮箱、手机号、公司和地址。</li>
+              <li>如果网页字段很多，可先在插件弹窗里点击“扫描当前页面”，自动生成规则草稿。</li>
+              <li>回到“站点规则”检查草稿内容，按需补充或修改字段映射。</li>
+              <li>点击“保存设置”后，再打开“测试页面”或目标网页验证是否能正确填充。</li>
+            </ol>
+            <div id="status" class="status">正在加载设置...</div>
+          </div>
+          <div class="actions">
+            <button id="openTestPageButton" class="secondary">打开测试页面</button>
+            <button id="saveButton" class="primary">保存设置</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pendingScanSection" style="display: none;">
+        <div class="section-header">
+          <div class="stack">
+            <h2>扫描后快速配置</h2>
+            <p class="hint">这里会显示本次扫描到的字段。你可以直接补齐资料值，并与规则一起保存。</p>
+            <p id="pendingScanSummary" class="hint"></p>
+          </div>
+          <div class="actions">
+            <label class="checkbox-row">
+              <input id="showMissingOnly" type="checkbox" checked />
+              仅看缺少值的字段
+            </label>
+          </div>
+        </div>
+        <div id="pendingScanList" class="table-stack"></div>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <div class="stack">
+            <h2>资料</h2>
+            <p class="hint">资料中保存的是你希望自动填入表单的内容。</p>
+          </div>
+        </div>
+        <div class="two-column">
+          <div class="sidebar">
+            <div id="profileList" class="list"></div>
+            <div class="actions">
+              <button id="newProfileButton">新增资料</button>
+              <button id="deleteProfileButton">删除资料</button>
+            </div>
+          </div>
+          <div id="profileEditor" class="editor">
+            <div class="grid">
+              <label>
+                资料名称
+                <input id="profileName" type="text" />
+              </label>
+              <label class="checkbox-row" style="align-self: end;">
+                <input id="profileEnabled" type="checkbox" />
+                启用此资料
+              </label>
+            </div>
+
+            <div class="grid">
+              <label><span>姓名</span><input id="fullName" type="text" /></label>
+              <label><span>邮箱</span><input id="email" type="text" /></label>
+              <label><span>手机号</span><input id="phone" type="text" /></label>
+              <label><span>公司</span><input id="company" type="text" /></label>
+              <label><span>地址 1</span><input id="addressLine1" type="text" /></label>
+              <label><span>地址 2</span><input id="addressLine2" type="text" /></label>
+              <label><span>城市</span><input id="city" type="text" /></label>
+              <label><span>省 / 州</span><input id="state" type="text" /></label>
+              <label><span>邮编</span><input id="postalCode" type="text" /></label>
+              <label><span>国家</span><input id="country" type="text" /></label>
+            </div>
+
+            <div class="stack">
+              <div class="section-header" style="margin-bottom: 0;">
+                <div class="stack">
+                  <h3>自定义字段</h3>
+                  <p class="hint">用于站点专用字段，可填写字符串或布尔值。</p>
+                </div>
+                <button id="addCustomFieldButton" class="secondary">新增字段</button>
+              </div>
+              <div id="customFieldsList" class="table-stack"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <div class="stack">
+            <h2>站点规则</h2>
+            <p class="hint">当通用匹配不够准确时，可用站点规则指定 selector 进行精确填充。</p>
+            <p id="draftHint" class="hint"></p>
+          </div>
+        </div>
+        <div class="two-column">
+          <div class="sidebar">
+            <div id="ruleList" class="list"></div>
+            <div class="actions">
+              <button id="newRuleButton">新增规则</button>
+              <button id="deleteRuleButton">删除规则</button>
+            </div>
+          </div>
+          <div id="ruleEditor" class="editor">
+            <div class="grid">
+              <label>
+                规则名称
+                <input id="ruleName" type="text" />
+              </label>
+              <label>
+                覆盖资料
+                <select id="ruleProfileId"></select>
+              </label>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="ruleEnabled" type="checkbox" />
+              启用此规则
+            </label>
+
+            <div class="grid">
+              <label>
+                域名匹配
+                <textarea id="ruleHostPatterns" placeholder="example.com&#10;*.example.com"></textarea>
+              </label>
+              <label>
+                路径匹配
+                <input id="rulePathPattern" type="text" placeholder="/apply/*" />
+              </label>
+            </div>
+
+            <div class="stack">
+              <div class="section-header" style="margin-bottom: 0;">
+                <div class="stack">
+                  <h3>字段映射</h3>
+                  <p class="hint">每条映射表示：把某个已保存字段填入页面上的一个 selector。</p>
+                </div>
+                <button id="addMappingButton" class="secondary">新增映射</button>
+              </div>
+              <div id="mappingsList" class="table-stack"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <div class="stack">
+            <h2>偏好设置</h2>
+            <p class="hint">当前主要使用默认资料，其他开关为后续能力预留。</p>
+          </div>
+        </div>
+        <div class="grid">
+          <label>
+            默认资料
+            <select id="defaultProfileSelect"></select>
+          </label>
+          <label>
+            预留快捷键开关
+            <select id="enableShortcut">
+              <option value="false">关闭</option>
+              <option value="true">开启</option>
+            </select>
+          </label>
+          <label>
+            已匹配站点自动填充
+            <select id="allowAutoFillOnMatchedSites">
+              <option value="false">关闭</option>
+              <option value="true">开启</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <details>
+          <summary>高级 JSON</summary>
+          <div class="stack" style="margin-top: 14px;">
+            <p class="hint">仅在需要导入、导出或调试配置时使用。日常请优先使用上方可视化编辑区域。</p>
+            <textarea id="jsonEditor" class="mono" style="min-height: 240px;"></textarea>
+            <div class="actions">
+              <button id="loadJsonButton" class="secondary">加载当前 JSON</button>
+              <button id="applyJsonButton" class="secondary">用 JSON 替换当前内容</button>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <div class="floating-save">
+        <p class="hint">保存按钮会固定在右下角，滚动页面时也可直接点击。</p>
+        <button id="saveButtonBottom" class="primary">保存设置</button>
+      </div>
+
+      <datalist id="fieldKeyOptions"></datalist>
+      <script type="module" src="./index.ts"></script>
+    </main>
+  </body>
+</html>

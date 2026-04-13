@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "表单自动填充助手",
+  "version": "0.1.0",
+  "description": "使用已保存资料自动填充当前页面中匹配到的表单字段。",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "表单自动填充助手",
+    "default_popup": "src/popup/index.html"
+  },
+  "options_page": "src/options/index.html"
+}

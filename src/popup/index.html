@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>表单自动填充助手</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 16px;
+        width: 320px;
+        color: #1f2937;
+      }
+
+      h1 {
+        font-size: 18px;
+        margin: 0 0 12px;
+      }
+
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 13px;
+      }
+
+      select,
+      button {
+        font: inherit;
+        padding: 8px 10px;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      #status,
+      .hint {
+        font-size: 13px;
+        color: #4b5563;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 18px;
+        max-height: 180px;
+        overflow: auto;
+        font-size: 12px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .secondary {
+        background: #f3f4f6;
+        border: 1px solid #d1d5db;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stack">
+      <h1>表单自动填充助手</h1>
+      <p class="hint">使用方法：先选择资料，再点击“填充当前页面”。如果网页字段很多，可先点击“扫描当前页面”生成规则草稿。</p>
+      <label>
+        当前资料
+        <select id="profileSelect"></select>
+      </label>
+      <div class="actions">
+        <button id="fillButton">填充当前页面</button>
+        <button id="scanButton" class="secondary">扫描当前页面</button>
+        <button id="optionsButton" class="secondary">设置页</button>
+        <button id="testPageButton" class="secondary">测试页面</button>
+      </div>
+      <div id="status">正在加载资料...</div>
+      <ul id="resultList"></ul>
+    </div>
+    <script type="module" src="./index.ts"></script>
+  </body>
+</html>

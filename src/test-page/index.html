@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>自动填充测试页面</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 24px;
+        background: #f3f4f6;
+        color: #111827;
+      }
+
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        display: grid;
+        gap: 20px;
+      }
+
+      section {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      h1,
+      h2 {
+        margin-top: 0;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      label,
+      .group {
+        display: grid;
+        gap: 6px;
+        font-size: 14px;
+      }
+
+      input,
+      select,
+      textarea,
+      button {
+        font: inherit;
+        padding: 9px 11px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+      }
+
+      .row {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .hint,
+      .steps {
+        color: #4b5563;
+        font-size: 13px;
+      }
+
+      .steps {
+        margin: 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 6px;
+      }
+
+      pre {
+        background: #111827;
+        color: #f9fafb;
+        padding: 14px;
+        border-radius: 10px;
+        overflow: auto;
+        margin: 0;
+      }
+
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h1>自动填充测试页面</h1>
+        <p class="hint">这个页面用于验证通用匹配和站点规则映射是否正常。</p>
+        <ol class="steps">
+          <li>先打开插件“设置页”，填写或新建一份资料。</li>
+          <li>如果要验证精确选择器，请在“站点规则”里添加字段映射。</li>
+          <li>回到此页面，点击浏览器工具栏中的插件图标。</li>
+          <li>选择资料后点击“填充当前页面”。</li>
+          <li>填充完成后，可点击“查看当前值”检查结果，或点击“重置表单”重新测试。</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>通用匹配测试</h2>
+        <div class="grid">
+          <label>
+            姓名
+            <input id="full-name" name="full_name" placeholder="请输入姓名" autocomplete="name" />
+          </label>
+          <label>
+            邮箱地址
+            <input id="email" name="email" type="email" placeholder="请输入邮箱" autocomplete="email" />
+          </label>
+          <label>
+            手机号
+            <input id="phone" name="phone" type="tel" placeholder="请输入手机号" autocomplete="tel" />
+          </label>
+          <label>
+            公司
+            <input id="company" name="company" placeholder="请输入公司名称" />
+          </label>
+          <label>
+            地址 1
+            <input id="address1" name="address_line_1" placeholder="请输入街道地址" autocomplete="address-line1" />
+          </label>
+          <label>
+            地址 2
+            <input id="address2" name="address_line_2" placeholder="请输入楼栋、房间等信息" autocomplete="address-line2" />
+          </label>
+          <label>
+            城市
+            <input id="city" name="city" autocomplete="address-level2" />
+          </label>
+          <label>
+            省 / 州
+            <input id="state" name="state" autocomplete="address-level1" />
+          </label>
+          <label>
+            邮编
+            <input id="postal-code" name="postal_code" autocomplete="postal-code" />
+          </label>
+          <label>
+            国家
+            <select id="country" name="country">
+              <option value="">请选择</option>
+              <option value="China">中国</option>
+              <option value="Japan">日本</option>
+              <option value="Singapore">新加坡</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>显式规则测试</h2>
+        <p class="hint">你可以在站点规则中把保存的字段映射到下面这些 selector。</p>
+        <div class="grid">
+          <label>
+            联系邮箱
+            <input id="demo-email" name="contact_email" />
+          </label>
+          <label>
+            联系电话
+            <input id="demo-phone" name="contact_phone" />
+          </label>
+          <label>
+            省份选择
+            <select id="demo-state" name="demo_state">
+              <option value="">请选择</option>
+              <option value="Shanghai">上海</option>
+              <option value="Zhejiang">浙江</option>
+              <option value="Jiangsu">江苏</option>
+            </select>
+          </label>
+          <div class="group">
+            <span>联系偏好</span>
+            <div class="row">
+              <label><input type="radio" name="contact_method" value="email" /> 邮箱</label>
+              <label><input type="radio" name="contact_method" value="phone" /> 电话</label>
+            </div>
+          </div>
+          <div class="group">
+            <span>订阅开关</span>
+            <label><input id="demo-newsletter" type="checkbox" name="newsletter" /> 订阅通知</label>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>中文字段示例</h2>
+        <div class="grid">
+          <label>
+            姓名
+            <input id="cn-name" name="xingming" placeholder="请输入姓名" />
+          </label>
+          <label>
+            邮箱
+            <input id="cn-email" name="youxiang" placeholder="请输入邮箱" />
+          </label>
+          <label>
+            手机
+            <input id="cn-phone" name="shouji" placeholder="请输入手机号" />
+          </label>
+          <label>
+            公司
+            <input id="cn-company" name="gongsi" placeholder="请输入公司名称" />
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>跳过场景</h2>
+        <div class="grid">
+          <label>
+            禁用字段
+            <input id="disabled-field" disabled value="应保持不变" />
+          </label>
+          <label>
+            只读字段
+            <input id="readonly-field" readonly value="只读内容" />
+          </label>
+          <label>
+            隐藏字段
+            <input id="hidden-field" type="hidden" value="隐藏内容" />
+          </label>
+          <label>
+            密码字段
+            <input id="password-field" type="password" value="不应填充" />
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>结果查看器</h2>
+        <div class="row">
+          <button id="resetButton" type="button">重置表单</button>
+          <button id="inspectButton" type="button">查看当前值</button>
+        </div>
+        <pre id="output">执行填充后，点击“查看当前值”查看当前表单内容。</pre>
+      </section>
+
+      <script type="module" src="./index.ts"></script>
+    </main>
+  </body>
+</html>
